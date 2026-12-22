@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Create account — CampusGate Student Portal{% endblock %}
+{% block nav_links %}
+  <a href="{{ url_for('pages.login_page') }}">Sign in</a>
+{% endblock %}
+
+{% block content %}
+<div class="auth-grid">
+  <section class="auth-intro" aria-labelledby="register-intro-title">
+    <h1 id="register-intro-title">Create a fictional student account.</h1>
+    <p class="lead">
+      Every registration request is validated strictly on the server before hashing
+      the password and persisting it to local SQLite storage.
+    </p>
+    <ul class="control-list">
+      <li>
+        <strong>Strict input schema</strong>
+        <span>Unexpected fields, non-string types, and malformed emails are rejected (HTTP 400).</span>
+      </li>
+      <li>
+        <strong>Password requirements</strong>
+        <span>8–72 UTF-8 bytes with uppercase, lowercase, numeric, and special characters.</span>
+      </li>
+      <li>
+        <strong>No plaintext storage</strong>
+        <span>Raw passwords never touch the database, response bodies, or audit logs.</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="register-card-title">
+    <h2 id="register-card-title">Create account</h2>
+    <p class="card-subtitle">Do not use a real password from another service.</p>
+
+    <div id="register-alert" class="alert" role="alert" aria-live="polite"></div>
+
+    <form id="register-form" class="form-stack" novalidate>
+      <div class="field">
+        <label for="register-name">Full name</label>
+        <input
+          id="register-name"
+          name="full_name"
+          type="text"
+          autocomplete="name"
+          placeholder="Priya Nair"
+          required
+        />
+        <p class="field-error" data-error-for="full_name"></p>
+      </div>
+
+      <div class="field">
+        <label for="register-email">Email address</label>
+        <input
+          id="register-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          placeholder="priya@portal.example"
+          required
+        />
+        <p class="field-error" data-error-for="email"></p>
+      </div>
+
+      <div class="field">
+        <label for="register-password">Password</label>
+        <input
+          id="register-password"
+          name="password"
+          type="password"
+          autocomplete="new-password"
+          placeholder="At least 8 chars (Aa1!)"
+          required
+        />
+        <p class="field-hint">Use uppercase, lowercase, number, and symbol (max 72 bytes).</p>
+        <p class="field-error" data-error-for="password"></p>
+      </div>
+
+      <button id="register-submit" class="btn btn-primary" type="submit">Create account</button>
+    </form>
+
+    <div class="card-footer">
+      Already registered? <a href="{{ url_for('pages.login_page') }}">Return to sign in</a>
+    </div>
+  </section>
+</div>
+{% endblock %}

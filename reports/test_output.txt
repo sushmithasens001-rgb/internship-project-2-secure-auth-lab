@@ -1,0 +1,23 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- internship-project-2/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: internship-project-2
+collecting ... collected 15 items
+
+tests/test_security_controls.py::test_health_endpoint_and_security_headers PASSED [  6%]
+tests/test_security_controls.py::test_password_is_hashed_with_bcrypt_and_unique_salt PASSED [ 13%]
+tests/test_security_controls.py::test_registration_validation_rejects_invalid_inputs PASSED [ 20%]
+tests/test_security_controls.py::test_unexpected_fields_and_bad_types_rejected PASSED [ 26%]
+tests/test_security_controls.py::test_duplicate_registration_rejected PASSED [ 33%]
+tests/test_security_controls.py::test_cookie_security_attributes PASSED  [ 40%]
+tests/test_security_controls.py::test_session_tokens_stored_hashed_in_db PASSED [ 46%]
+tests/test_security_controls.py::test_logout_revokes_session_and_blocks_reuse PASSED [ 53%]
+tests/test_security_controls.py::test_expired_session_rejected PASSED    [ 60%]
+tests/test_security_controls.py::test_session_rotates_on_relogin PASSED  [ 66%]
+tests/test_security_controls.py::test_generic_login_errors_prevent_enumeration PASSED [ 73%]
+tests/test_security_controls.py::test_login_rate_limiting_returns_429 PASSED [ 80%]
+tests/test_security_controls.py::test_audit_log_redacts_secrets_and_tokens PASSED [ 86%]
+tests/test_security_controls.py::test_html_portal_routes_and_auth_redirect PASSED [ 93%]
+tests/test_security_controls.py::test_synthetic_auth_log_analyzer_detects_clusters PASSED [100%]
+
+============================== 15 passed in 4.32s ==============================

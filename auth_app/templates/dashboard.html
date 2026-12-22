@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Session Dashboard — CampusGate Student Portal{% endblock %}
+{% block nav_links %}
+  <button id="logout-btn" class="btn btn-secondary" type="button">Sign out</button>
+{% endblock %}
+
+{% block content %}
+<div id="dashboard-root">
+  <div class="dashboard-head">
+    <div>
+      <h1>Welcome, {{ user_name }}</h1>
+      <p>Your active session is stored server-side and validated on every request.</p>
+    </div>
+  </div>
+
+  <div id="dashboard-alert" class="alert" role="alert" aria-live="polite"></div>
+
+  <section class="metrics-row" aria-label="Session details">
+    <div class="metric-card">
+      <div class="metric-label">Signed-in account</div>
+      <div id="session-email" class="metric-value mono">—</div>
+      <div class="metric-note">Role: <span id="session-role">—</span></div>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-label">Session expires in</div>
+      <div id="session-countdown" class="metric-value">--:--</div>
+      <div id="session-expires-at" class="metric-note">Checking expiry…</div>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-label">Cookie protection</div>
+      <div class="metric-value">HttpOnly · SameSite</div>
+      <div class="metric-note">Opaque token stored as SHA-256 hash</div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="events-heading">
+    <div class="panel-head">
+      <h2 id="events-heading">Recent redacted authentication events</h2>
+      <span>Passwords and raw tokens are never logged</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Timestamp (UTC)</th>
+            <th>Event</th>
+            <th>Outcome</th>
+            <th>Detail</th>
+          </tr>
+        </thead>
+        <tbody id="audit-events-body">
+          <tr>
+            <td colspan="4">Loading events…</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}

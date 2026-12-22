@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Sign in — CampusGate Student Portal{% endblock %}
+{% block nav_links %}
+  <a href="{{ url_for('pages.register_page') }}">Create account</a>
+{% endblock %}
+
+{% block content %}
+<div class="auth-grid">
+  <section class="auth-intro" aria-labelledby="login-intro-title">
+    <h1 id="login-intro-title">Defensive authentication for a local student portal.</h1>
+    <p class="lead">
+      Sign in to inspect an active server-side session protected by salted bcrypt
+      hashing, hardened cookies, CSRF tokens, and rate limiting.
+    </p>
+    <ul class="control-list">
+      <li>
+        <strong>Password storage</strong>
+        <span>bcrypt with per-user salts (12 cost rounds) and constant-time dummy checks.</span>
+      </li>
+      <li>
+        <strong>Session protection</strong>
+        <span>Opaque 256-bit tokens hashed with SHA-256 in SQLite, rotated on every login.</span>
+      </li>
+      <li>
+        <strong>Abuse prevention</strong>
+        <span>5 login attempts per 15 minutes per IP with generic 401 failure messages.</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="login-card-title">
+    <h2 id="login-card-title">Sign in</h2>
+    <p class="card-subtitle">Use a registered fictional lab account.</p>
+
+    <div id="login-alert" class="alert" role="alert" aria-live="polite"></div>
+
+    <form id="login-form" class="form-stack" novalidate>
+      <div class="field">
+        <label for="login-email">Email address</label>
+        <input
+          id="login-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          placeholder="student@portal.example"
+          required
+        />
+        <p class="field-error" data-error-for="email"></p>
+      </div>
+
+      <div class="field">
+        <label for="login-password">Password</label>
+        <input
+          id="login-password"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          placeholder="Enter your password"
+          required
+        />
+        <p class="field-error" data-error-for="password"></p>
+      </div>
+
+      <button id="login-submit" class="btn btn-primary" type="submit">Sign in</button>
+    </form>
+
+    <div class="card-footer">
+      New to the lab? <a href="{{ url_for('pages.register_page') }}">Create a student account</a>
+    </div>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>START HERE — CampusGate Secure Authentication Lab</title>
+    <style>
+      :root {
+        --bg: #f4f6f8;
+        --surface: #ffffff;
+        --ink: #13222e;
+        --ink-secondary: #4a5b69;
+        --border: #d8e0e6;
+        --accent: #0f5c6e;
+        --accent-soft: #e6f1f4;
+        --success: #1d6f4e;
+        --success-bg: #e9f5ef;
+        --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        line-height: 1.6;
+      }
+      .wrap { max-width: 920px; margin: 0 auto; padding: 40px 24px 64px; }
+      header {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 28px 30px;
+        margin-bottom: 24px;
+      }
+      .eyebrow {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 8px;
+      }
+      h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.02em; }
+      header p { margin: 0; color: var(--ink-secondary); max-width: 68ch; }
+      section {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 24px 28px;
+        margin-bottom: 18px;
+      }
+      h2 { margin: 0 0 12px; font-size: 18px; letter-spacing: -0.015em; }
+      p { margin: 0 0 12px; color: var(--ink-secondary); }
+      ul, ol { margin: 0; padding-left: 20px; color: var(--ink-secondary); }
+      li { margin-bottom: 6px; }
+      strong { color: var(--ink); }
+      code {
+        font-family: var(--mono);
+        font-size: 13px;
+        background: #eef2f5;
+        color: var(--ink);
+        padding: 2px 6px;
+        border-radius: 4px;
+      }
+      pre {
+        background: #13222e;
+        color: #f4f6f8;
+        padding: 14px 16px;
+        border-radius: 8px;
+        overflow-x: auto;
+        font-family: var(--mono);
+        font-size: 13px;
+        line-height: 1.5;
+        margin: 10px 0 0;
+      }
+      table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+      th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { color: var(--ink); font-weight: 600; background: #f9fafb; }
+      .check {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        background: var(--success-bg);
+        color: var(--success);
+      }
+      .back { display: inline-block; margin-top: 14px; color: var(--accent); font-weight: 600; text-decoration: none; }
+      .back:hover { text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="eyebrow">Internship Project 2 &middot; Defensive Authentication Lab &middot; Localhost Only</div>
+        <h1>CampusGate Student Portal — Start Here</h1>
+        <p>
+          Orientation guide for the local Python/Flask defensive authentication service,
+          automated security tests, synthetic authentication log analyzer, and threat model.
+          All tests run strictly against localhost or isolated virtual environments.
+        </p>
+        <a class="back" href="/login">&larr; Open the Student Portal Login</a>
+      </header>
+
+      <section>
+        <h2>Tech Stack</h2>
+        <ul>
+          <li><strong>Runtime &amp; Framework:</strong> Python 3.12 + Flask 3.1</li>
+          <li><strong>Password Hashing:</strong> <code>bcrypt</code> (cost factor 12, unique per-user salt, dummy-hash timing check)</li>
+          <li><strong>Database:</strong> SQLite 3 (parameterized queries only; session tokens stored as SHA-256 hashes)</li>
+          <li><strong>Rate Limiting:</strong> <code>Flask-Limiter</code> (5 login attempts per 15 minutes per IP)</li>
+          <li><strong>Automated Testing:</strong> <code>pytest</code> with captured output in <code>reports/test_output.txt</code></li>
+          <li><strong>Frontend:</strong> Vanilla HTML, CSS, and JavaScript under strict <code>Content-Security-Policy</code></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Security Controls Checklist</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Control</th>
+              <th>Implementation</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Password hashing</td>
+              <td>Salted <code>bcrypt</code> (12 rounds) with 72-byte ceiling and dummy-hash check</td>
+              <td><span class="check">Implemented</span></td>
+            </tr>
+            <tr>
+              <td>Input validation</td>
+              <td>Strict server-side JSON schema, type checks, email regex, field allow-list</td>
+              <td><span class="check">Implemented</span></td>
+            </tr>
+            <tr>
+              <td>Secure cookies</td>
+              <td><code>HttpOnly</code>, <code>SameSite=Strict</code>, conditional <code>Secure</code>, <code>Path=/</code></td>
+              <td><span class="check">Implemented</span></td>
+            </tr>
+            <tr>
+              <td>Logout &amp; expiry</td>
+              <td>Server-side session deletion, cookie clear, absolute &amp; idle expiry, token rotation</td>
+              <td><span class="check">Implemented</span></td>
+            </tr>
+            <tr>
+              <td>Rate limiting</td>
+              <td><code>Flask-Limiter</code> returning HTTP <code>429 Too Many Requests</code> + <code>Retry-After</code></td>
+              <td><span class="check">Implemented</span></td>
+            </tr>
+            <tr>
+              <td>Generic auth errors</td>
+              <td>Identical 401 message: <code>Invalid email or password.</code></td>
+              <td><span class="check">Implemented</span></td>
+            </tr>
+            <tr>
+              <td>Synthetic log task</td>
+              <td>RFC 5737 CSV in <code>data/synthetic_auth_logs.csv</code> + Python analyzer</td>
+              <td><span class="check">Implemented</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Quick Start Commands</h2>
+        <pre>python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+# Run automated security test suite
+pytest -v | tee reports/test_output.txt
+
+# Run synthetic authentication log analysis
+python3 scripts/analyze_auth_logs.py
+
+# Start the local student portal (127.0.0.1:5000 only)
+python3 app.py</pre>
+      </section>
+
+      <section>
+        <h2>Key Deliverable Files</h2>
+        <ul>
+          <li><code>README.md</code> — Full setup, API endpoints, and submission overview</li>
+          <li><code>SECURITY.md</code> — Authentication security note summarizing risks mitigated</li>
+          <li><code>docs/THREAT_MODEL.md</code> — Threat model following the lab template</li>
+          <li><code>docs/INCIDENT_REPORT.md</code> — Auth-log baseline, clusters, timeline, and mitigations</li>
+          <li><code>reports/test_output.txt</code> — Passing automated test output</li>
+          <li><code>reports/auth_log_analysis.md</code> — Generated output from the log analyzer</li>
+        </ul>
+      </section>
+    </div>
+  </body>
+</html>

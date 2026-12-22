@@ -1,0 +1,42 @@
+timestamp,event_type,email_masked,source_ip,user_agent,outcome,reason
+2026-12-20T08:02:14Z,login,a***@portal.example,192.0.2.10,Mozilla/5.0 (Windows NT 10.0),success,valid_credentials
+2026-12-20T08:15:40Z,login,b***@portal.example,192.0.2.11,Mozilla/5.0 (Macintosh; Intel),success,valid_credentials
+2026-12-20T08:28:05Z,login,c***@portal.example,192.0.2.12,Mozilla/5.0 (X11; Linux),failure,invalid_credentials
+2026-12-20T08:28:24Z,login,c***@portal.example,192.0.2.12,Mozilla/5.0 (X11; Linux),success,valid_credentials
+2026-12-20T08:45:19Z,login,d***@portal.example,192.0.2.14,Mozilla/5.0 (Windows NT 10.0),success,valid_credentials
+2026-12-20T09:01:33Z,login,e***@portal.example,192.0.2.15,Mozilla/5.0 (iPhone; iOS 18),success,valid_credentials
+2026-12-20T09:14:22Z,login,f***@portal.example,192.0.2.16,Mozilla/5.0 (Windows NT 10.0),failure,invalid_credentials
+2026-12-20T09:14:51Z,login,f***@portal.example,192.0.2.16,Mozilla/5.0 (Windows NT 10.0),failure,invalid_credentials
+2026-12-20T09:15:18Z,login,f***@portal.example,192.0.2.16,Mozilla/5.0 (Windows NT 10.0),success,valid_credentials
+2026-12-20T09:30:08Z,login,g***@portal.example,192.0.2.17,Mozilla/5.0 (Macintosh; Intel),success,valid_credentials
+2026-12-20T10:05:44Z,login,h***@portal.example,192.0.2.18,Mozilla/5.0 (Windows NT 10.0),success,valid_credentials
+2026-12-20T10:22:11Z,login,i***@portal.example,192.0.2.19,Mozilla/5.0 (Android 15),success,valid_credentials
+2026-12-20T11:10:03Z,logout,a***@portal.example,192.0.2.10,Mozilla/5.0 (Windows NT 10.0),success,user_logout
+2026-12-20T11:42:19Z,login,j***@portal.example,192.0.2.20,Mozilla/5.0 (Windows NT 10.0),success,valid_credentials
+2026-12-20T12:18:50Z,login,k***@portal.example,192.0.2.21,Mozilla/5.0 (Macintosh; Intel),success,valid_credentials
+2026-12-20T13:02:11Z,login,l***@portal.example,192.0.2.22,Mozilla/5.0 (Windows NT 10.0),failure,invalid_credentials
+2026-12-20T13:02:39Z,login,l***@portal.example,192.0.2.22,Mozilla/5.0 (Windows NT 10.0),success,valid_credentials
+2026-12-20T14:15:02Z,login,m***@portal.example,192.0.2.23,Mozilla/5.0 (X11; Linux),success,valid_credentials
+2026-12-20T15:20:30Z,login,n***@portal.example,192.0.2.24,Mozilla/5.0 (Windows NT 10.0),success,valid_credentials
+2026-12-20T16:45:12Z,login,o***@portal.example,192.0.2.25,Mozilla/5.0 (Macintosh; Intel),success,valid_credentials
+2026-12-20T22:14:01Z,login,a***@portal.example,203.0.113.45,python-requests/2.32,failure,invalid_credentials
+2026-12-20T22:14:08Z,login,b***@portal.example,203.0.113.45,python-requests/2.32,failure,invalid_credentials
+2026-12-20T22:14:15Z,login,c***@portal.example,203.0.113.45,python-requests/2.32,failure,invalid_credentials
+2026-12-20T22:14:23Z,login,d***@portal.example,203.0.113.45,python-requests/2.32,failure,invalid_credentials
+2026-12-20T22:14:30Z,login,e***@portal.example,203.0.113.45,python-requests/2.32,failure,invalid_credentials
+2026-12-20T22:14:38Z,login,f***@portal.example,203.0.113.45,python-requests/2.32,rate_limited,too_many_requests
+2026-12-20T22:14:44Z,login,g***@portal.example,203.0.113.45,python-requests/2.32,rate_limited,too_many_requests
+2026-12-20T22:14:51Z,login,h***@portal.example,203.0.113.45,python-requests/2.32,rate_limited,too_many_requests
+2026-12-21T02:31:10Z,login,f***@portal.example,198.51.100.22,curl/8.5.0,failure,invalid_credentials
+2026-12-21T02:31:42Z,login,f***@portal.example,198.51.100.22,curl/8.5.0,failure,invalid_credentials
+2026-12-21T02:32:15Z,login,f***@portal.example,198.51.100.22,curl/8.5.0,failure,invalid_credentials
+2026-12-21T02:32:49Z,login,f***@portal.example,198.51.100.22,curl/8.5.0,failure,invalid_credentials
+2026-12-21T02:33:18Z,login,f***@portal.example,198.51.100.22,curl/8.5.0,failure,invalid_credentials
+2026-12-21T02:33:47Z,login,f***@portal.example,198.51.100.22,curl/8.5.0,rate_limited,too_many_requests
+2026-12-21T08:05:11Z,login,p***@portal.example,192.0.2.30,Mozilla/5.0 (Windows NT 10.0),success,valid_credentials
+2026-12-21T08:31:27Z,login,q***@portal.example,192.0.2.31,Mozilla/5.0 (Macintosh; Intel),success,valid_credentials
+2026-12-21T09:12:04Z,login,r***@portal.example,192.0.2.32,Mozilla/5.0 (Windows NT 10.0),failure,invalid_credentials
+2026-12-21T09:12:29Z,login,r***@portal.example,192.0.2.32,Mozilla/5.0 (Windows NT 10.0),success,valid_credentials
+2026-12-21T10:00:45Z,login,s***@portal.example,192.0.2.33,Mozilla/5.0 (X11; Linux),success,valid_credentials
+2026-12-21T11:24:18Z,logout,p***@portal.example,192.0.2.30,Mozilla/5.0 (Windows NT 10.0),success,user_logout
+2026-12-21T12:10:09Z,login,t***@portal.example,192.0.2.34,Mozilla/5.0 (Windows NT 10.0),success,valid_credentials

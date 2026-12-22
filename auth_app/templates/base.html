@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="CampusGate fictional student portal demonstrating defensive authentication controls on localhost."
+    />
+    <title>{% block title %}CampusGate Student Portal{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="{{ url_for('pages.home') }}">
+          <span class="brand-mark" aria-hidden="true">CG</span>
+          <span>CampusGate Portal</span>
+        </a>
+        <nav class="header-nav" aria-label="Primary">
+          <span class="env-tag">localhost lab</span>
+          <a href="{{ url_for('pages.start_here_page') }}">Lab Guide</a>
+          {% block nav_links %}{% endblock %}
+        </nav>
+      </div>
+    </header>
+
+    <main class="main-wrap">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <span>Fictional student portal for defensive authentication testing only.</span>
+      <span>No external tracking &middot; Strict CSP &middot; Redacted audit logs</span>
+    </footer>
+
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </body>
+</html>
